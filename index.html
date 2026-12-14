@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用药参考</title>
+  <link rel="stylesheet" href="styles.css?v=17">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+            <defs>
+              <linearGradient id="kitBody" x1="4" y1="9" x2="32" y2="33" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFDF9"/>
+                <stop offset="100%" stop-color="#F5E6D8"/>
+              </linearGradient>
+              <linearGradient id="kitTop" x1="4" y1="8" x2="32" y2="16" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E0734F"/>
+                <stop offset="100%" stop-color="#C2512F"/>
+              </linearGradient>
+              <linearGradient id="kitCross" x1="13" y1="16" x2="23" y2="27" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E56B45"/>
+                <stop offset="100%" stop-color="#B94726"/>
+              </linearGradient>
+            </defs>
+            <!-- Handle -->
+            <path d="M13.5 9V6.8C13.5 5.53 14.53 4.5 15.8 4.5H20.2C21.47 4.5 22.5 5.53 22.5 6.8V9" stroke="#B94726" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- Box Body -->
+            <rect x="3.5" y="9" width="29" height="22.5" rx="6.5" fill="url(#kitBody)" stroke="#E4CEBC" stroke-width="1.2"/>
+            <!-- Top Lid Band -->
+            <path d="M3.5 15.2C3.5 11.78 6.28 9 9.7 9H26.3C29.72 9 32.5 11.78 32.5 15.2V16.2H3.5V15.2Z" fill="url(#kitTop)"/>
+            <!-- Clasp -->
+            <rect x="15.5" y="13.8" width="5" height="3.8" rx="1.6" fill="#FFF8F0" stroke="#C2512F" stroke-width="1"/>
+            <!-- Medical Cross -->
+            <rect x="16.2" y="19.4" width="3.6" height="9.2" rx="1.3" fill="url(#kitCross)"/>
+            <rect x="13.4" y="22.2" width="9.2" height="3.6" rx="1.3" fill="url(#kitCross)"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="site-title">用药参考</h1>
+          <p class="site-subtitle">家庭常备 · 原研清单</p>
+        </div>
+      </div>
+
+      <nav class="view-tabs" aria-label="主视图切换">
+        <button class="view-tab active" data-view="catalog" id="tabCatalog">
+          <span>药品目录</span>
+          <span class="tab-badge" id="totalDrugBadge">54</span>
+        </button>
+        <button class="view-tab" data-view="guides" id="tabGuides">
+          <span>小病方法论</span>
+          <span class="tab-badge" id="totalGuideBadge">10</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- ==================== 药品目录视图 ==================== -->
+    <section id="catalogView" class="view-section active">
+      <div class="toolbar">
+        <div class="search-box">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+            <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="搜索药名、通用名、症状或厂商"
+            autocomplete="off"
+          >
+          <button type="button" id="clearSearchBtn" class="clear-search-btn hidden" aria-label="清空搜索">×</button>
+        </div>
+        <div class="toolbar-meta">
+          <span id="resultCountText">共 54 种药品</span>
+        </div>
+      </div>
+
+      <div class="category-bar" id="categoryBar" role="tablist" aria-label="疾病分类"></div>
+
+      <div id="drugContainer" class="drug-container"></div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">🔍</div>
+        <p class="empty-title">没有找到匹配的药品</p>
+        <p class="empty-desc">试试搜索通用名、商品名，或切换到“全部”分类</p>
+        <button type="button" class="btn btn-secondary" id="resetFilterBtn">重置筛选</button>
+      </div>
+    </section>
+
+    <!-- ==================== 小病方法论视图 ==================== -->
+    <section id="guidesView" class="view-section">
+      <div class="guides-header">
+        <div>
+          <h2 class="section-heading">小病处理方法论</h2>
+          <p class="section-desc">个人常见小病应对笔记，点击关联药品标签可直接查看详情或复制药名。</p>
+        </div>
+      </div>
+
+      <div id="guidesGrid" class="guides-grid"></div>
+    </section>
+  </main>
+
+  <!-- ==================== 药品详情弹窗 ==================== -->
+  <div class="modal-backdrop hidden" id="drugModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalDrugTitle">
+    <div class="modal-dialog" id="drugModalDialog">
+      <button type="button" class="modal-close" id="closeDrugModal" aria-label="关闭弹窗">×</button>
+
+      <div class="modal-hero">
+        <div class="modal-thumb-wrap">
+          <img id="modalDrugImg" src="" alt="" class="modal-thumb">
+        </div>
+        <div class="modal-hero-info">
+          <div class="modal-badges" id="modalBadges"></div>
+          <h2 class="modal-title" id="modalDrugTitle"></h2>
+          <p class="modal-generic" id="modalDrugGeneric"></p>
+          <p class="modal-originator" id="modalDrugOriginator"></p>
+        </div>
+      </div>
+
+      <div class="jd-copy-panel">
+        <div class="jd-copy-left">
+          <span class="jd-label">搜索关键词</span>
+          <code class="jd-query-text" id="modalJdQuery"></code>
+        </div>
+        <div class="jd-copy-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="modalCopyBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+              <rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2"/>
+              <path d="M5 15H4C2.9 15 2 14.1 2 13V4C2 2.9 2.9 2 4 2H13C14.1 2 15 2.9 15 4V5" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span>复制名称</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="detail-grid">
+          <div class="detail-block">
+            <h3>核心用途 / 适应症</h3>
+            <p id="modalIndications"></p>
+          </div>
+          <div class="detail-block">
+            <h3>原研特点 / 选品要点</h3>
+            <p id="modalHighlights"></p>
+          </div>
+          <div class="detail-block">
+            <h3>常见用法参考</h3>
+            <p id="modalUsageNotes"></p>
+          </div>
+          <div class="detail-block detail-block-accent">
+            <h3>搭配与实操要点</h3>
+            <p id="modalTips"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/drugs.js?v=17"></script>
+  <script src="data/guides.js?v=17"></script>
+  <script src="app.js?v=17"></script>
+</body>
+</html>
