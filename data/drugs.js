@@ -479,7 +479,7 @@ window.DRUGS_DATA = [
     originator: '博福-益普生 (Ipsen)',
     dosageForm: '散剂',
     audience: '成人及儿童',
-    image: 'assets/drugs/smecta.jpg',
+    image: 'assets/drugs/smecta.jpg?v=2',
     summary: '物理吸附止泻、保护消化道黏膜，不进入血液循环安全性高',
     indications: '成人及儿童急、慢性腹泻，以及食道、胃、十二指肠疾病引起的相关疼痛症状的辅助治疗。',
     highlights: '法国益普生原研，层纹状结构强力吸附肠道病毒、细菌及毒素，不吸收入血，儿童成人均适用。',
