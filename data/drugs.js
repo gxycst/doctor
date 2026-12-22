@@ -392,7 +392,7 @@ window.DRUGS_DATA = [
     originator: '优时比 (UCB 原研)',
     dosageForm: '片剂',
     audience: '成人及6岁以上儿童',
-    image: 'assets/drugs/zyrtec.jpg',
+    image: 'assets/drugs/zyrtec.jpg?v=2',
     summary: '强效二代抗过敏药，针对急性荨麻疹、皮肤剧烈瘙痒、重度过敏性鼻炎',
     indications: '用于季节性或常年性过敏性鼻炎、由过敏原引起的荨麻疹及皮肤瘙痒。',
     highlights: '优时比原研二代抗组胺药，起效快、止痒抗过敏力度略强于氯雷他定（开瑞坦），尤其在荨麻疹止痒上口碑极好。',
