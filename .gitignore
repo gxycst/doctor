@@ -2,3 +2,7 @@
 Thumbs.db
 *.zip
 *.mp4
+*.apk
+android/.gradle/
+android/app/build/
+android/app/src/main/assets/

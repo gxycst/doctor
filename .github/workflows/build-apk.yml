@@ -1,0 +1,59 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Copy web assets into Android APK
+        run: |
+          mkdir -p android/app/src/main/assets/www
+          cp index.html styles.css app.js android/app/src/main/assets/www/
+          cp -r data assets android/app/src/main/assets/www/
+
+      - name: Build APK
+        working-directory: android
+        run: gradle assembleRelease --no-daemon
+
+      - name: Prepare APK artifact
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk "用药参考.apk"
+          ls -lh "用药参考.apk"
+
+      - name: Upload APK as Actions Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: yongyao-cankao-apk
+          path: 用药参考.apk
+
+      - name: Publish APK to GitHub Release (latest)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: 用药参考 Android 离线版
+          body: |
+            纯本地离线 Android APK（含全部原研药清单、实拍药盒图与小病方法论，断网可用）。
+            直接点击下方 `用药参考.apk` 下载安装即可。
+          make_latest: true
+          files: 用药参考.apk

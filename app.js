@@ -99,7 +99,14 @@
 
   async function copyText(text, triggerBtn) {
     let ok = false;
-    if (navigator.clipboard && window.isSecureContext) {
+    if (window.AndroidBridge && typeof window.AndroidBridge.copyText === 'function') {
+      try {
+        ok = Boolean(window.AndroidBridge.copyText(text));
+      } catch {
+        ok = false;
+      }
+    }
+    if (!ok && navigator.clipboard && window.isSecureContext) {
       try {
         await navigator.clipboard.writeText(text);
         ok = true;
@@ -396,6 +403,14 @@
     document.body.style.overflow = '';
     currentModalDrugId = null;
   }
+
+  window.__closeModalIfOpen = function () {
+    if (!drugModalBackdrop.classList.contains('hidden')) {
+      closeDrugModalFn();
+      return true;
+    }
+    return false;
+  };
 
   // ==================== Helpers ====================
   function formatOriginatorShort(str) {
