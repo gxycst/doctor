@@ -85,24 +85,6 @@ window.DRUGS_DATA = [
     tags: ['退烧', '止痛', '消炎', '布洛芬', '痛经', '牙痛']
   },
   {
-    id: 'saridon',
-    brandName: '散利痛',
-    genericName: '复方对乙酰氨基酚片(Ⅱ)',
-    jdQuery: '散利痛 复方对乙酰氨基酚片',
-    category: 'fever-pain',
-    extraCategories: ['women-care'],
-    originator: '拜耳 (Bayer 原研)',
-    dosageForm: '片剂',
-    audience: '成人及6岁以上',
-    image: 'assets/drugs/saridon.jpg',
-    summary: '痛经、偏头痛、牙痛速效止痛，含少量咖啡因协同提速起效快',
-    indications: '用于普通感冒或流行性感冒引起的发热，也用于缓解轻至中度疼痛如头痛、偏头痛、关节痛、牙痛、肌肉痛、神经痛、痛经。',
-    highlights: '拜耳经典复方（对乙酰氨基酚 + 异丙安替比林 + 咖啡因），相比单方退烧止痛药起效更快，对偏头痛和经期头痛/痛经体感尤为明显。',
-    usageNotes: '成人一次 1~2 片，疼痛持续时可间隔 4~6 小时重复，24 小时不超过 3 次。',
-    tips: '含有对乙酰氨基酚，切勿与【泰诺林】或其它复方感冒药同时叠加；含少量咖啡因，睡前吃可能轻微影响入睡。',
-    tags: ['痛经', '偏头痛', '头痛', '牙痛', '止痛', '散利痛', '拜耳']
-  },
-  {
     id: 'arcoxia',
     brandName: '安康信',
     genericName: '依托考昔片',
