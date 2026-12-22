@@ -136,8 +136,8 @@ window.GUIDES_DATA = [
       '真菌感染/脂溢性皮炎：面部/鼻翼脂溢性皮炎用【金达克宁】（酮康唑乳膏）；脚气/足癣/体股癣追求杀菌彻底首选【兰美抒】（特比萘芬乳膏），症状消退后再巩固几天防复发。',
       '细菌感染/痘痘红肿：浅表破皮擦伤防感染、脓疱疮常用【百多邦 莫匹罗星软膏】；毛囊炎、甲沟炎、较深红肿大痘首选渗透力强的【立思丁 夫西地酸乳膏】；玫瑰痤疮/酒渣鼻红斑丘疹用【丽芙 甲硝唑凝胶】。',
       '口唇疱疹（嘴角刺痛起小水泡）：第一时间用棉签点涂【阿昔洛韦乳膏】（严重或反复发配合口服【明竹欣】）。',
-      '屏障保湿与隔离打底：湿疹恢复期/干裂用【白凡士林】厚涂锁水；手足皲裂、脚后跟厚茧干裂或鸡皮肤用【尿素乳膏】软化角质+保湿；宝宝红屁屁洗净晾干后厚涂【屁屁乐】隔离。'
+      '屏障保湿与角质修护：湿疹恢复期/干裂用【白凡士林】厚涂锁水；手足皲裂、脚后跟厚茧干裂或鸡皮肤用【尿素乳膏】软化角质+保湿。'
     ],
-    relatedDrugIds: ['elocon', 'desonide', 'daktarin-gold', 'lamisil', 'fucidin', 'bactroban', 'metronidazole-gel', 'acyclovir-cream', 'vaseline', 'urea-cream', 'pipile']
+    relatedDrugIds: ['elocon', 'desonide', 'daktarin-gold', 'lamisil', 'fucidin', 'bactroban', 'metronidazole-gel', 'acyclovir-cream', 'vaseline', 'urea-cream']
   }
 ];
