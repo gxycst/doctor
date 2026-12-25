@@ -35,11 +35,12 @@ window.GUIDES_DATA = [
     summary: '先分清“有痰湿咳”还是“气道敏感干咳/喘息”，对症处理事半功倍。',
     steps: [
       '有痰难咳：单纯有痰首选【沐舒坦】稀释痰液；若痰液黏稠难咳且伴轻微喘息，可选复方【易坦静】（含氨溴索+克仑特罗，注意不要与沐舒坦重复叠加）。',
+      '感冒后久咳不愈/夜间剧烈干咳（感染后咳嗽）：成人及 8 岁以上可用【阿斯美 复方甲氧那明胶囊】（注意含扑尔敏/茶碱，不与感冒药叠加）；若是过敏性气道高反应/夜间变异性咳嗽，可按需睡前配合【顺尔宁】。',
       '犬吠样咳嗽（喉炎）、夜间阵发性剧咳或喘息：启用家庭雾化，核心抗炎用【普米克令舒】，明显喘息胸闷可联用【爱全乐】舒张支气管。',
       '雾化后动作：每次雾化完毕立刻漱口 + 清水洗脸，避免激素残留引起鹅口疮或面部皮肤刺激。',
       '合并明确细菌/支原体感染迹象（如持续高热、黄脓痰久不愈、检验提示）再考虑对应抗生素。'
     ],
-    relatedDrugIds: ['mucosolvan', 'yitanjing', 'pulmicort', 'atrovent']
+    relatedDrugIds: ['mucosolvan', 'yitanjing', 'asmeton', 'singulair', 'pulmicort', 'atrovent']
   },
   {
     id: 'guide-rhinitis',
@@ -53,7 +54,7 @@ window.GUIDES_DATA = [
       '夜间彻底堵死睡不着：【达芬霖】睡前喷一下，几分钟通气。但必须记住铁律——连续使用不超过7天（最好3~5天内），防止反跳性药物性鼻炎。',
       '辅助搭配：平时配合生理盐水洗鼻，减少过敏原附着。'
     ],
-    relatedDrugIds: ['claritin', 'zyrtec', 'chlorpheniramine', 'nasonex', 'rhinocort', 'dafenlin']
+    relatedDrugIds: ['claritin', 'zyrtec', 'chlorpheniramine', 'singulair', 'nasonex', 'rhinocort', 'dafenlin']
   },
   {
     id: 'guide-diarrhea',

@@ -535,4 +535,11 @@
   renderCategoryBar();
   renderDrugs();
   renderGuides();
+
+  // Register PWA Service Worker (works on HTTPS / localhost, skipped on file://)
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
 })();
